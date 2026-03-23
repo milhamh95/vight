@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(cargo init:*)",
+      "Bash(cargo build:*)",
+      "Bash(cargo test:*)",
+      "Bash(cargo run:*)",
+      "Bash(cp target/release/vight Vight.app/Contents/MacOS/Vight && cp Info.plist Vight.app/Contents/ && codesign --sign - --force Vight.app 2>&1)"
+    ]
+  }
+}
