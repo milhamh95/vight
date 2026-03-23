@@ -69,15 +69,25 @@ fn main() -> eframe::Result<()> {
 }
 
 fn create_tray_icon() -> tray_icon::TrayIcon {
-    // Use a light bulb emoji as the menu bar title — no icon image needed
+    // Load the menu bar icon PNG from the assets directory
+    let icon_bytes = include_bytes!("../assets/icon_menubar.png");
+    let img = image::load_from_memory(icon_bytes)
+        .expect("Failed to load menu bar icon")
+        .into_rgba8();
+    let (width, height) = img.dimensions();
+    let rgba = img.into_raw();
+    let icon = tray_icon::Icon::from_rgba(rgba, width, height)
+        .expect("Failed to create tray icon from PNG");
+
     match tray_icon::TrayIconBuilder::new()
-        .with_title("Vight")
+        .with_icon(icon)
         .with_tooltip("Vight - WiZ Light Controller")
         .with_menu_on_left_click(false)
         .build()
     {
         Ok(tray) => {
-            eprintln!("Tray icon created successfully");
+            // Template mode: macOS adapts icon color for light/dark menu bar
+            tray.set_icon_as_template(true);
             tray
         }
         Err(e) => {
