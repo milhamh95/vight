@@ -376,11 +376,11 @@ impl eframe::App for VightApp {
             if self.show_popup {
                 // Popup is open — close it and go to background
                 self.show_popup = false;
-                if !self.window_visible {
-                    self.go_background(ctx);
-                }
+                self.window_visible = false;
+                self.go_background(ctx);
             } else {
-                // Show popup mode
+                // Show popup mode (force window_visible false even if close_requested was missed)
+                self.window_visible = false;
                 self.show_popup = true;
                 self.show_popup_window(ctx);
             }
